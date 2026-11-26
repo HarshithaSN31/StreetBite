@@ -85,6 +85,10 @@ export async function GET(req: NextRequest) {
       // Filter out places exceeding spatial radius if user location provided
       .filter((res) => {
         if (userLat !== undefined && userLng !== undefined && res.place.distance_meters) {
+          // If user searched for a specific dish, cuisine, or stall with high relevance, do not hide it
+          if (q && res.rank_score >= 25) {
+            return true;
+          }
           return res.place.distance_meters <= radius;
         }
         return true;

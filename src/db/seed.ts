@@ -3,8 +3,13 @@ import { analyzeReviewSentiment } from '../lib/nlp';
 
 console.log('🚀 Seeding StreetBite Database with REAL-WORLD BANGALORE CHAT CENTRES & STREET FOOD DATA...');
 
-// Clear existing tables
+// Clear existing tables in correct dependency order
 db.exec(`
+  DELETE FROM meal_baskets;
+  DELETE FROM fssai_verifications;
+  DELETE FROM transformation_audit;
+  DELETE FROM raw_ingestion_logs;
+  DELETE FROM search_analytics;
   DELETE FROM review_aspects;
   DELETE FROM reviews;
   DELETE FROM price_observations;

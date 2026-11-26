@@ -227,11 +227,30 @@ runTest('Data Wrangling: IQR Price Outlier Rejection & Imputation', () => {
   assert.strictEqual(validRes.price, 40);
 });
 
-runTest('Bilingual Kannada-English Food Alias Mapping', () => {
+runTest('Pan-India & Bilingual Food Alias Mapping (Mumbai, Delhi, Kolkata, South)', () => {
   const kRes = resolveCanonicalFoodName('ಪಾನಿಪುರಿ');
   assert.strictEqual(kRes.canonical, 'Pani Puri');
   const gRes = resolveCanonicalFoodName('gobi manch');
   assert.strictEqual(gRes.canonical, 'Gobi Manchurian');
+  const vRes = resolveCanonicalFoodName('vada pav');
+  assert.strictEqual(vRes.canonical, 'Mumbai Vada Pav');
+  const pRes = resolveCanonicalFoodName('phuchka');
+  assert.strictEqual(pRes.canonical, 'Pani Puri');
+  const dRes = resolveCanonicalFoodName('dahi bhalla');
+  assert.strictEqual(dRes.canonical, 'Delhi Dahi Bhalla');
+});
+
+runTest('Pan-India Geospatial Boundary & Coordinate Validation (Mumbai, Delhi, Bengaluru)', () => {
+  const { validateCoordinates } = require('../src/lib/wrangling');
+  // Mumbai coordinates (Dadar)
+  const mumbaiRes = validateCoordinates(19.0178, 72.8315);
+  assert.strictEqual(mumbaiRes.valid, true, 'Mumbai coordinates should be valid in India boundary');
+  // Delhi coordinates (Chandni Chowk)
+  const delhiRes = validateCoordinates(28.6562, 77.2304);
+  assert.strictEqual(delhiRes.valid, true, 'Delhi coordinates should be valid in India boundary');
+  // International / Invalid coordinates (London)
+  const invalidRes = validateCoordinates(51.5074, -0.1278);
+  assert.strictEqual(invalidRes.valid, false, 'London coordinates should be rejected as out-of-bounds');
 });
 
 runTest('Mathematical OLS Regression evaluation (R2, RMSE, MAE)', () => {

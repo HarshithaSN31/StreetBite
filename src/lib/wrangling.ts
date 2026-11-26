@@ -9,17 +9,18 @@ export interface DataTransformationLog {
   timestamp: string;
 }
 
-// Karnataka Geographic Bounding Box: Latitude 11.5°N - 18.5°N, Longitude 74.0°E - 78.6°E
-export const KARNATAKA_BOUNDS = {
-  MIN_LAT: 11.5,
-  MAX_LAT: 18.5,
-  MIN_LNG: 74.0,
-  MAX_LNG: 78.6,
-  DEFAULT_LAT: 12.9716, // Bengaluru Vidhana Soudha / City Center
+// India Geographic Bounding Box: Latitude 8.0°N - 37.5°N, Longitude 68.0°E - 97.5°E
+export const INDIA_BOUNDS = {
+  MIN_LAT: 8.0,
+  MAX_LAT: 37.5,
+  MIN_LNG: 68.0,
+  MAX_LNG: 97.5,
+  DEFAULT_LAT: 12.9716, // Bengaluru Vidhana Soudha / Reference Center
   DEFAULT_LNG: 77.5946,
 };
+export const KARNATAKA_BOUNDS = INDIA_BOUNDS; // Backward compatibility alias
 
-// Bilingual English-Kannada and local street food alias dictionary
+// Bilingual Pan-India & Karnataka street food alias dictionary
 export const CANONICAL_FOOD_ALIASES: Record<string, string> = {
   // Gobi aliases
   'gobi manch': 'Gobi Manchurian',
@@ -34,7 +35,10 @@ export const CANONICAL_FOOD_ALIASES: Record<string, string> = {
   'panipuri': 'Pani Puri',
   'pani poori': 'Pani Puri',
   'golgappa': 'Pani Puri',
+  'gol gappa': 'Pani Puri',
   'puchka': 'Pani Puri',
+  'phuchka': 'Pani Puri',
+  'fuchka': 'Pani Puri',
   'ಪಾನಿಪುರಿ': 'Pani Puri',
   'masalpuri': 'Masala Puri',
   'masala puri': 'Masala Puri',
@@ -45,6 +49,28 @@ export const CANONICAL_FOOD_ALIASES: Record<string, string> = {
   'dahi batata puri': 'Dahi Puri',
   'sevpuri': 'Sev Puri',
   'sev puri': 'Sev Puri',
+  'dahi bhalla': 'Delhi Dahi Bhalla',
+  'dahi vada': 'Delhi Dahi Bhalla',
+  'ram ladoo': 'Ram Ladoo',
+  'ram laddu': 'Ram Ladoo',
+
+  // Mumbai & Maharashtra street food
+  'vada pav': 'Mumbai Vada Pav',
+  'wada pav': 'Mumbai Vada Pav',
+  'vadapav': 'Mumbai Vada Pav',
+  'pav bhaji': 'Pav Bhaji',
+  'pavbhaji': 'Pav Bhaji',
+  'misal pav': 'Misal Pav',
+
+  // Kolkata & Eastern street food
+  'kathi roll': 'Kolkata Kathi Roll',
+  'egg roll': 'Kolkata Kathi Roll',
+  'chicken roll': 'Kolkata Kathi Roll',
+
+  // Hyderabad & South
+  'irani chai': 'Irani Chai & Osmania Biscuit',
+  'osmania biscuit': 'Irani Chai & Osmania Biscuit',
+  'butter dosa': 'Govind Butter Dosa',
 
   // North Karnataka specialties
   'girmit': 'Girmit & Mandakki',
@@ -114,19 +140,19 @@ export function validateCoordinates(lat: number, lng: number): { valid: boolean;
     };
   }
 
-  // Check if coordinates lie within Karnataka geographical boundary
-  const inKarnataka =
-    lat >= KARNATAKA_BOUNDS.MIN_LAT &&
-    lat <= KARNATAKA_BOUNDS.MAX_LAT &&
-    lng >= KARNATAKA_BOUNDS.MIN_LNG &&
-    lng <= KARNATAKA_BOUNDS.MAX_LNG;
+  // Check if coordinates lie within Indian geographical boundary
+  const inIndia =
+    lat >= INDIA_BOUNDS.MIN_LAT &&
+    lat <= INDIA_BOUNDS.MAX_LAT &&
+    lng >= INDIA_BOUNDS.MIN_LNG &&
+    lng <= INDIA_BOUNDS.MAX_LNG;
 
-  if (!inKarnataka) {
+  if (!inIndia) {
     return {
       valid: false,
-      lat: KARNATAKA_BOUNDS.DEFAULT_LAT,
-      lng: KARNATAKA_BOUNDS.DEFAULT_LNG,
-      reason: `Out-of-bounds coordinate (${lat}, ${lng}) outside Karnataka. Repositioned to Bengaluru reference center.`,
+      lat: INDIA_BOUNDS.DEFAULT_LAT,
+      lng: INDIA_BOUNDS.DEFAULT_LNG,
+      reason: `Out-of-bounds coordinate (${lat}, ${lng}) outside India. Repositioned to reference center.`,
     };
   }
 

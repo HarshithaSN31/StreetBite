@@ -72,11 +72,11 @@ export default function HomePage() {
   const visiblePlaces = activeCategory === 'All' ? places : places.filter((place) => {
     const searchText = `${(place.food_items || []).map((f) => f.food_name).join(' ')} ${place.name}`.toLowerCase();
     const terms: Record<string, string> = {
-      'Chats':              'chat chaat pani puri bhel sev dahi kachori masala',
+      'Chats':              'chat chaat pani puri bhel sev dahi kachori masala phuchka ladoo bhalla',
       'Indo-Chinese':       'chinese noodles manchurian gobi 65',
-      'Fast Food':          'fast burger sandwich maggi roll fries',
-      'South Indian':       'south dosa idli vada girmit uttapam',
-      'Beverages & Desserts': 'beverage drink juice dessert gola kulfi ice cream',
+      'Fast Food':          'fast burger sandwich maggi roll fries vada pav kathi',
+      'South Indian':       'south dosa idli vada girmit uttapam benne tiffin',
+      'Beverages & Desserts': 'beverage drink juice dessert gola kulfi ice cream chai tea biscuit',
     };
     return (terms[activeCategory] || '').split(' ').some((t) => searchText.includes(t));
   });
