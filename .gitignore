@@ -55,3 +55,4 @@ coverage/
 
 # Misc
 .cache/
+.bypass-secret.txt
